@@ -97,14 +97,32 @@
 		object-fit: contain;
 	}
 
+	@media (min-width: 801px) {
+		.watermark--dimmed .unit {
+			--mark: clamp(9rem, 24vmin, 14rem);
+		}
+	}
+
 	@media (max-width: 800px) {
 		.unit {
 			--mark: min(18rem, 38vw);
 		}
 	}
 
+	@media (max-width: 1080px) and (min-height: 501px) {
+		.watermark:not(.watermark--dimmed) .unit {
+			--mark: clamp(2rem, calc(100vw - 18rem), var(--compact-header-h));
+			margin-top: calc(var(--sp-3) + (var(--compact-header-h) - var(--mark)) / 2);
+			margin-left: var(--sp-3);
+		}
+	}
+
 	@media (max-height: 500px) {
-		.unit {
+		.watermark:not(.watermark--dimmed) {
+			display: none;
+		}
+
+		.watermark--dimmed .unit {
 			--mark: min(12rem, 30svh);
 		}
 	}

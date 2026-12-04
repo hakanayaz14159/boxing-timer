@@ -91,16 +91,21 @@
 
 	.row {
 		display: grid;
-		grid-template-columns: var(--tap) 1fr var(--tap);
+		grid-template-columns: var(--tap) minmax(0, 1fr) var(--tap);
 		align-items: center;
-		gap: var(--sp-2);
+		background: var(--color-surface-2);
+		border: 1px solid var(--color-border-strong);
+		border-radius: var(--radius-md);
 	}
 
 	.step {
-		width: var(--tap);
-		min-width: var(--tap);
 		padding: 0;
-		border-radius: var(--radius-pill);
+		background: transparent;
+		border: 0;
+	}
+
+	.step:hover:not(:disabled) {
+		background: var(--color-surface);
 	}
 
 	.value {
@@ -112,30 +117,35 @@
 		color: var(--color-text);
 	}
 
-	/* Grid, not flex-wrap: a wrapped flex row stretches its last chip to full width. */
 	.chips {
 		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(3.25rem, 1fr));
-		gap: var(--sp-2);
+		grid-template-columns: repeat(auto-fit, minmax(2.5rem, 1fr));
+		gap: var(--sp-1);
 	}
 
 	.chip {
-		min-height: 36px;
-		padding: var(--sp-1) var(--sp-3);
+		padding: var(--sp-1);
 		font-size: var(--text-xs);
 		font-variant-numeric: tabular-nums;
-		border-radius: var(--radius-pill);
+		background: var(--color-surface-2);
 		border-color: var(--color-border);
 		color: var(--color-text-muted);
 	}
 
-	.chip--active {
-		color: var(--color-on-accent);
-		background: var(--color-accent);
+	.chip:hover:not(:disabled) {
+		background: var(--color-surface);
+	}
+
+	.chip--active,
+	.chip--active:hover:not(:disabled) {
+		color: var(--color-on-selection);
+		background: var(--color-selection);
 		border-color: var(--color-accent);
 	}
 
-	.chip--active:hover {
-		background: var(--color-accent);
+	@media (max-width: 480px), (max-height: 500px) {
+		.field {
+			gap: 0.375rem;
+		}
 	}
 </style>

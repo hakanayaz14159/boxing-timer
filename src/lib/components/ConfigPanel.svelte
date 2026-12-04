@@ -5,6 +5,7 @@
 	import { playBell } from '$lib/services/sound';
 	import { formatDuration, formatTotal, totalWorkoutSeconds } from '$lib/utils/format';
 	import StepperField from './StepperField.svelte';
+	import TimerControls from './TimerControls.svelte';
 	import type { PresetId } from '$lib/types/timer';
 
 	const EXERCISE_CHIPS = [60, 90, 120, 180];
@@ -27,65 +28,67 @@
 </script>
 
 <div class="config">
-	<section class="section">
-		<h2 class="heading">{t('config.quickStart')}</h2>
-		<div class="presets">
-			{#each BOXING_PRESETS as preset (preset.id)}
-				<button
-					type="button"
-					class="btn preset"
-					class:preset--active={preset.id === activePresetId}
-					aria-pressed={preset.id === activePresetId}
-					onclick={() => configStore.set(preset.config)}
-				>
-					<span class="preset-name">{t(`presets.${preset.id}`)}</span>
-					<span class="preset-detail">
-						{t('config.presetDetail', {
-							exercise: formatDuration(preset.config.exerciseSeconds),
-							rest: formatDuration(preset.config.restSeconds),
-							rounds: preset.config.rounds
-						})}
-					</span>
-				</button>
-			{/each}
-		</div>
-	</section>
+	<div class="settings">
+		<section class="section">
+			<h2 class="heading">{t('config.quickStart')}</h2>
+			<div class="presets">
+				{#each BOXING_PRESETS as preset (preset.id)}
+					<button
+						type="button"
+						class="btn preset"
+						class:preset--active={preset.id === activePresetId}
+						aria-pressed={preset.id === activePresetId}
+						onclick={() => configStore.set(preset.config)}
+					>
+						<span class="preset-name">{t(`presets.${preset.id}`)}</span>
+						<span class="preset-detail">
+							{t('config.presetDetail', {
+								exercise: formatDuration(preset.config.exerciseSeconds),
+								rest: formatDuration(preset.config.restSeconds),
+								rounds: preset.config.rounds
+							})}
+						</span>
+					</button>
+				{/each}
+			</div>
+		</section>
 
-	<section class="section">
-		<h2 class="heading">{t('config.custom')}</h2>
-		<div class="fields">
-			<StepperField
-				label={t('config.exercise')}
-				value={config.exerciseSeconds}
-				min={LIMITS.exerciseSeconds.min}
-				max={LIMITS.exerciseSeconds.max}
-				step={STEP_SECONDS}
-				format={formatDuration}
-				chips={EXERCISE_CHIPS}
-				onchange={(value) => configStore.update({ exerciseSeconds: value })}
-			/>
-			<StepperField
-				label={t('config.rest')}
-				value={config.restSeconds}
-				min={LIMITS.restSeconds.min}
-				max={LIMITS.restSeconds.max}
-				step={STEP_SECONDS}
-				format={formatDuration}
-				chips={REST_CHIPS}
-				onchange={(value) => configStore.update({ restSeconds: value })}
-			/>
-			<StepperField
-				label={t('config.rounds')}
-				value={config.rounds}
-				min={LIMITS.rounds.min}
-				max={LIMITS.rounds.max}
-				step={1}
-				format={String}
-				chips={ROUND_CHIPS}
-				onchange={(value) => configStore.update({ rounds: value })}
-			/>
-		</div>
-	</section>
+		<section class="section">
+			<h2 class="heading">{t('config.custom')}</h2>
+			<div class="fields">
+				<StepperField
+					label={t('config.exercise')}
+					value={config.exerciseSeconds}
+					min={LIMITS.exerciseSeconds.min}
+					max={LIMITS.exerciseSeconds.max}
+					step={STEP_SECONDS}
+					format={formatDuration}
+					chips={EXERCISE_CHIPS}
+					onchange={(value) => configStore.update({ exerciseSeconds: value })}
+				/>
+				<StepperField
+					label={t('config.rest')}
+					value={config.restSeconds}
+					min={LIMITS.restSeconds.min}
+					max={LIMITS.restSeconds.max}
+					step={STEP_SECONDS}
+					format={formatDuration}
+					chips={REST_CHIPS}
+					onchange={(value) => configStore.update({ restSeconds: value })}
+				/>
+				<StepperField
+					label={t('config.rounds')}
+					value={config.rounds}
+					min={LIMITS.rounds.min}
+					max={LIMITS.rounds.max}
+					step={1}
+					format={String}
+					chips={ROUND_CHIPS}
+					onchange={(value) => configStore.update({ rounds: value })}
+				/>
+			</div>
+		</section>
+	</div>
 
 	<div class="summary">
 		<span class="total">{t('config.totalTime', { duration: formatTotal(totalSeconds) })}</span>
@@ -102,6 +105,9 @@
 			</svg>
 			{t('config.previewBell')}
 		</button>
+		<div class="launch">
+			<TimerControls />
+		</div>
 	</div>
 </div>
 
@@ -109,25 +115,26 @@
 	/* Opaque card: the corner watermark passes behind it, and the form must stay
 	   legible regardless of what is underneath. */
 	.config {
+		--panel-padding: var(--sp-6);
+		container-type: inline-size;
 		display: grid;
-		gap: var(--sp-6);
-		align-content: start;
-		width: min(100%, 42rem);
+		grid-template-rows: minmax(0, 1fr) auto;
+		width: min(100%, 44rem);
 		max-height: 100%;
-		padding: var(--sp-6);
 		background: var(--color-surface);
 		border: 1px solid var(--color-border);
 		border-radius: var(--radius-lg);
 		box-shadow: var(--shadow-md);
-		overflow-y: auto;
-		overscroll-behavior: contain;
+		overflow: hidden;
 	}
 
-	@media (max-height: 500px) {
-		.config {
-			gap: var(--sp-3);
-			padding: var(--sp-3);
-		}
+	.settings {
+		display: grid;
+		align-content: start;
+		gap: var(--sp-6);
+		padding: var(--panel-padding);
+		overflow-y: auto;
+		overscroll-behavior: contain;
 	}
 
 	.section {
@@ -147,7 +154,7 @@
 
 	.presets {
 		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+		grid-template-columns: repeat(3, minmax(0, 1fr));
 		gap: var(--sp-2);
 	}
 
@@ -157,6 +164,11 @@
 		min-height: 60px;
 		padding: var(--sp-2);
 		text-align: center;
+		background: var(--color-surface-2);
+	}
+
+	.preset:hover:not(:disabled) {
+		background: var(--color-surface);
 	}
 
 	.preset-name {
@@ -172,35 +184,46 @@
 		color: var(--color-text-muted);
 	}
 
-	.preset--active {
-		color: var(--color-on-accent);
-		background: var(--color-accent);
+	.preset--active,
+	.preset--active:hover:not(:disabled) {
+		color: var(--color-on-selection);
+		background: var(--color-selection);
 		border-color: var(--color-accent);
-	}
-
-	.preset--active:hover {
-		background: var(--color-accent);
 	}
 
 	.preset--active .preset-detail {
 		color: inherit;
-		opacity: 0.85;
 	}
 
 	.fields {
 		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 11.5rem), 1fr));
 		gap: var(--sp-4);
 	}
 
 	.summary {
-		display: flex;
-		flex-wrap: wrap;
+		display: grid;
+		grid-template-columns: 1fr auto minmax(9rem, auto);
 		align-items: center;
-		justify-content: space-between;
 		gap: var(--sp-3);
-		padding-top: var(--sp-2);
+		padding: var(--sp-3) var(--panel-padding);
 		border-top: 1px solid var(--color-border);
+		background: var(--color-surface-2);
+	}
+
+	@container (max-width: 32rem) {
+		.presets {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+
+		.summary {
+			grid-template-columns: 1fr auto;
+			gap: var(--sp-2);
+		}
+
+		.launch {
+			grid-column: 1 / -1;
+		}
 	}
 
 	.total {
@@ -211,8 +234,44 @@
 	}
 
 	.preview {
-		min-height: var(--tap);
 		font-size: var(--text-xs);
-		border-radius: var(--radius-pill);
+	}
+
+	@media (max-width: 480px), (max-height: 500px) {
+		.config {
+			--panel-padding: var(--sp-4);
+		}
+
+		.settings {
+			gap: var(--sp-3);
+			padding-block: var(--sp-3);
+		}
+
+		.section {
+			gap: var(--sp-1);
+		}
+
+		.preset {
+			min-height: 52px;
+		}
+
+		.fields {
+			gap: var(--sp-2);
+		}
+
+		.summary {
+			padding-block: var(--sp-2);
+		}
+	}
+
+	@media (max-height: 500px) {
+		.settings {
+			gap: var(--sp-2);
+			padding-block: var(--sp-2);
+		}
+
+		.preset {
+			min-height: 48px;
+		}
 	}
 </style>

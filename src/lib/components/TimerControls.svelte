@@ -81,9 +81,7 @@
 	}
 
 	.start {
-		--control-h: 64px;
 		flex: 1 1 100%;
-		font-size: var(--text-xl);
 	}
 
 	.control {
@@ -102,9 +100,23 @@
 		border-color: currentColor;
 	}
 
+	.reset:hover:not(:disabled) {
+		background: color-mix(in srgb, var(--color-text) 8%, transparent);
+	}
+
+	.reset:focus-visible,
+	.btn--inverse:focus-visible {
+		outline-color: var(--color-text);
+	}
+
 	.reset--confirming {
 		color: var(--color-on-accent);
 		background: var(--color-accent);
 		border-color: var(--color-accent);
+	}
+
+	.reset--confirming:hover:not(:disabled) {
+		background: var(--color-accent-hover);
+		border-color: var(--color-accent-hover);
 	}
 </style>

@@ -98,7 +98,7 @@
 	}
 
 	.clock--paused .readout {
-		opacity: 0.5;
+		opacity: 0.75;
 	}
 
 	.progress-block {

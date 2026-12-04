@@ -110,6 +110,12 @@
 		padding-top: env(safe-area-inset-top, 0);
 	}
 
+	@media (max-width: 1080px) {
+		.top-bar {
+			min-height: calc(var(--compact-header-h) + env(safe-area-inset-top, 0));
+		}
+	}
+
 	/* A landscape phone is the wall-mount case: give every pixel to the countdown. */
 	@media (max-height: 500px) {
 		.top-bar {
@@ -121,6 +127,12 @@
 		display: flex;
 		align-items: center;
 		gap: var(--sp-2);
+	}
+
+	@media (max-width: 480px) {
+		.actions {
+			gap: var(--sp-1);
+		}
 	}
 
 	.segmented {
@@ -150,12 +162,11 @@
 	}
 
 	.seg--text {
-		min-width: 0;
-		padding: 0 var(--sp-3);
+		min-width: 36px;
 	}
 
 	.seg:not(:last-child) {
-		border-right: 1px solid var(--color-border-strong);
+		border-right: 1px solid var(--color-border);
 	}
 
 	.seg:hover {
@@ -163,13 +174,15 @@
 		color: var(--color-text);
 	}
 
-	.seg--active {
-		color: var(--color-on-accent);
-		background: var(--color-accent);
+	.seg--active,
+	.seg--active:hover {
+		color: var(--color-on-selection);
+		background: var(--color-selection);
+		box-shadow: inset 0 -2px currentColor;
 	}
 
 	.seg:focus-visible {
-		outline: 3px solid var(--color-accent);
+		outline: 3px solid currentColor;
 		outline-offset: -3px;
 	}
 

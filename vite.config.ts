@@ -22,8 +22,8 @@ export default defineConfig({
 				name: 'Boxing Timer',
 				short_name: 'Box Timer',
 				description: 'Boxing interval timer SPA',
-				theme_color: '#f8fafc',
-				background_color: '#f8fafc',
+				theme_color: '#f3efe8',
+				background_color: '#f3efe8',
 				display: 'standalone',
 				start_url: '.',
 				icons: [

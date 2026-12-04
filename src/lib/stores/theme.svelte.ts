@@ -6,11 +6,10 @@ type EffectiveTheme = 'light' | 'dark';
 const STORAGE_KEY = 'box-timer-theme';
 
 /**
- * The only colours that must exist in JS: the browser/PWA chrome colour cannot
- * read a CSS custom property. Everything else lives in app.css.
+ * Browser chrome needs literal colours that match the backgrounds in app.css.
  */
 const CHROME_COLORS: Record<EffectiveTheme, string> = {
-	light: '#f8fafc',
+	light: '#f3efe8',
 	dark: '#0f172a'
 };
 

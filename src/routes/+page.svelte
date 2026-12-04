@@ -27,11 +27,10 @@
 		<div class="stage">
 			<CountdownDisplay />
 		</div>
+		<div class="controls">
+			<TimerControls />
+		</div>
 	{/if}
-
-	<div class="controls">
-		<TimerControls />
-	</div>
 </main>
 
 <style>
@@ -61,6 +60,14 @@
 		background: var(--color-bg-exercise);
 	}
 
+	.page[data-phase='config'] {
+		--compact-header-h: 3.25rem;
+		grid-template-areas:
+			'header'
+			'stage';
+		grid-template-rows: auto minmax(0, 1fr);
+	}
+
 	.page[data-phase='rest'] {
 		background: var(--color-bg-rest);
 	}
@@ -86,7 +93,13 @@
 	@media (max-height: 500px) {
 		.page {
 			gap: var(--sp-2);
-			padding: var(--sp-2) var(--sp-3);
+			padding: var(--sp-2) var(--sp-3) calc(var(--sp-2) + env(safe-area-inset-bottom, 0));
+		}
+	}
+
+	@media (max-width: 480px) {
+		.page[data-phase='config'] {
+			padding-inline: var(--sp-3);
 		}
 	}
 </style>
