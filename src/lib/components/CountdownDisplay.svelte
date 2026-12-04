@@ -110,18 +110,12 @@
 	}
 
 	.wordmark {
-		font-size: clamp(1rem, 4vmin, 1.75rem);
-		font-weight: 600;
-		letter-spacing: 0.18em;
+		font-size: clamp(1.25rem, 6.5vmin, 3rem);
+		font-weight: 800;
+		line-height: 1.2;
+		letter-spacing: 0.12em;
 		text-align: center;
-		color: var(--color-text-muted);
-	}
-
-	@media (max-height: 500px) {
-		.wordmark {
-			font-size: var(--text-sm);
-			letter-spacing: 0.12em;
-		}
+		color: var(--color-text);
 	}
 
 	.progress {
